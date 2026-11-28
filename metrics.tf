@@ -55,9 +55,13 @@ locals {
     }
   ] : []
 
-  // Tasks started with RunTask have no ServiceName, and AWS/ECS publishes no per-task-definition metrics,
-  // so Container Insights is the only CloudWatch source for these charts. With it off on the cluster,
-  // the charts are omitted rather than shown empty. Event and capability metrics are unaffected.
+  // Why app/cpu and app/memory disappear when Container Insights is off:
+  // The free AWS/ECS namespace only publishes CPUUtilization / MemoryUtilization per service
+  // (ClusterName + ServiceName) and per cluster. Tasks started with RunTask have no ServiceName, and
+  // nothing in AWS/ECS is keyed by TaskDefinitionFamily, so there is no free metric to fall back to
+  // (the service modules can fall back; task modules cannot). Container Insights is the only CloudWatch
+  // source for per-task CPU, memory, running-task count and compute time. With it off on the cluster,
+  // the four charts are omitted rather than shown empty. Event and capability metrics are unaffected.
   base_metrics = [for m in local.insights_metrics : m if local.container_insights_enabled]
 
   insights_metrics = [
