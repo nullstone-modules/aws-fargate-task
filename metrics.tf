@@ -55,7 +55,12 @@ locals {
     }
   ] : []
 
-  base_metrics = [
+  // Tasks started with RunTask have no ServiceName, and AWS/ECS publishes no per-task-definition metrics,
+  // so Container Insights is the only CloudWatch source for these charts. With it off on the cluster,
+  // the charts are omitted rather than shown empty. Event and capability metrics are unaffected.
+  base_metrics = [for m in local.insights_metrics : m if local.container_insights_enabled]
+
+  insights_metrics = [
     {
       # Container Insights emits one sample per running task per minute;
       # SampleCount normalized by period = average concurrent tasks.
