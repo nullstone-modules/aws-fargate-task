@@ -47,3 +47,10 @@ To access through the Nullstone CLI, use `nullstone logs` CLI command. (See [`lo
 
 Nullstone automatically injects secrets into your Fargate Task through environment variables.
 (They are stored in AWS Secrets Manager and injected by AWS during launch.)
+
+## Metrics
+
+The Nullstone metrics page charts `app/running_tasks`, `app/compute_time`, `app/cpu` and `app/memory` from
+`ECS/ContainerInsights` (billed as CloudWatch custom metrics). Tasks started with RunTask have no `AWS/ECS` equivalent,
+so when the cluster's `container_insights_enabled` output is `false` these charts are omitted. Event (`AWS/Events`) and
+capability metrics are unaffected. Clusters whose module predates the output are treated as enabled.

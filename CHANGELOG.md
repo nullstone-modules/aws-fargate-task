@@ -1,3 +1,6 @@
+# 0.9.0 (Nov 28, 2026)
+* App CPU, memory, running-task and compute-time charts are omitted when the cluster has Container Insights off (`container_insights_enabled` output of `aws-fargate` 0.10.0+ / `aws-existing-fargate` 0.6.0+): tasks started with RunTask have no free `AWS/ECS` equivalent. Event and capability metrics are unaffected. Clusters without the output behave as before.
+
 # 0.8.0 (Oct 28, 2026)
 * `log_reader` and `metrics_reader` outputs are no longer sensitive (upgraded `nullstone-modules/logs/aws` to `~> 0.3.0`), so stack members below Architect can view logs and metrics.
 
