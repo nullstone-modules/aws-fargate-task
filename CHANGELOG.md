@@ -1,3 +1,6 @@
+# 0.10.0 (Dec 14, 2026)
+* Added `cpu_architecture` (`X86_64` or `ARM64`) to run tasks on Graviton. The default is blank, which emits no `runtime_platform` block, so existing task definitions are unchanged until it is set. Event-triggered tasks already run on platform version `LATEST`, which satisfies the 1.4.0 minimum for ARM64.
+
 # 0.9.0 (Nov 28, 2026)
 * App CPU, memory, running-task and compute-time charts are omitted when the cluster has Container Insights off (`container_insights_enabled` output of `aws-fargate` 0.10.0+ / `aws-existing-fargate` 0.6.0+): tasks started with RunTask have no free `AWS/ECS` equivalent. Event and capability metrics are unaffected. Clusters without the output behave as before.
 
